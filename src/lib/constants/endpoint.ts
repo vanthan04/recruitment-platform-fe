@@ -90,12 +90,6 @@ export const SAVED_SEARCH_ENDPOINT = {
   DETAIL: (id: string) => `/saved-searches/${id}`,
 } as const;
 
-export const MONITORING_ENDPOINT = {
-  EVENTS: (interviewId: string) => `/interviews/${interviewId}/detection-events`,
-  SUMMARY: (interviewId: string) => `/interviews/${interviewId}/detection-summary`,
-  REVIEW: (eventId: string) => `/monitoring/events/${eventId}/review`,
-} as const;
-
 export const INTERVIEW_ENDPOINT = {
   LIST: "/interviews",
   DETAIL: (id: string) => `/interviews/${id}`,
@@ -104,7 +98,6 @@ export const INTERVIEW_ENDPOINT = {
   NO_SHOW: (id: string) => `/interviews/${id}/no-show`,
   FOR_APPLICATION: (applicationId: string) => `/interviews/application/${applicationId}`,
   SESSIONS: (id: string) => `/interviews/${id}/sessions`,
-  ROOM_JOIN: (id: string) => `/interviews/${id}/room/join`,
   END_SESSION: (id: string, sessionId: string) => `/interviews/${id}/sessions/${sessionId}/end`,
 } as const;
 

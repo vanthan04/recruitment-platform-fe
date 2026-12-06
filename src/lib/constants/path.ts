@@ -19,8 +19,6 @@ export const PATH = {
   APPLICATIONS: "/applications",
   INTERVIEWS: "/interviews",
   INTERVIEW_DETAIL: (id: string) => `/interviews/${id}`,
-  INTERVIEW_ROOM: (id: string) => `/interviews/${id}/room`,
-  INTERVIEW_MONITORING: (id: string) => `/interviews/${id}/monitoring`,
   SAVED_JOBS: "/saved-jobs",
   RECOMMENDED_JOBS: "/recommended-jobs",
   MESSAGES: "/messages",

@@ -29,7 +29,6 @@ function makeInterview(status: InterviewStatus = "SCHEDULED"): InterviewDetail {
     durationMinutes: 45,
     location: "Office",
     meetingLink: null,
-    useRoom: false,
     note: null,
     status,
     createdById: "recruiter-1",
@@ -51,7 +50,6 @@ function makeSession(overrides: Partial<InterviewSession> = {}): InterviewSessio
     startedAt: new Date().toISOString(),
     endedAt: null,
     startedById: "candidate-1",
-    monitoringConsentAt: null,
     status: "IN_PROGRESS",
     ...overrides,
   };
