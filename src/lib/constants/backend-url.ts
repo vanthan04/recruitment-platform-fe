@@ -5,7 +5,7 @@ import "server-only";
 // frontend to call — so there's no per-resource origin to configure here.
 //
 // Required everywhere (see CLAUDE.md) — but the ?? fallback below meant a
-// missing/mistyped Vercel env var in production degraded silently: every
+// missing/mistyped deploy env var in production degraded silently: every
 // server-rendered page would quietly try (and fail) to reach
 // http://localhost:8080, surfacing as a generic fetch error (or every user
 // looking logged-out, via getCurrentUser()'s blanket catch) instead of a

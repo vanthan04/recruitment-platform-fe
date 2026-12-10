@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-Next.js (App Router) frontend for a job portal — the UI for `recruitment-platform-be` (separate repo, NestJS API, deployed on AWS EC2 behind nginx). Two-repo platform: this FE (Vercel) and `recruitment-platform-be`. There is no edge/proxy layer in front of either — the browser connects directly to the backend's origin for both the socket and the BFF's server-side API calls (see Architecture below).
+Next.js (App Router) frontend for a job portal — the UI for `recruitment-platform-be` (separate repo, NestJS API, deployed on AWS EC2 behind nginx). Two-repo platform: this FE (AWS Amplify Hosting) and `recruitment-platform-be`. There is no edge/proxy layer in front of either — the browser connects directly to the backend's origin for both the socket and the BFF's server-side API calls (see Architecture below).
 
 ## Commands
 
@@ -39,7 +39,8 @@ Husky + lint-staged run `eslint --fix` and `prettier --write` on staged files at
 ### Two env vars for the backend origin — don't confuse them
 
 - `BACKEND_URL` — server-side only, used by `lib/api`. Required everywhere (local and prod).
-- `NEXT_PUBLIC_BACKEND_URL` — exposed to the browser bundle, used by the realtime sockets (`src/lib/realtime/socket.ts` for chat, `src/lib/realtime/assistant-socket.ts` for the job-search assistant widget) to connect straight to the backend. Required everywhere (local and prod) — there's no edge proxy rewriting this to a relative path, so the browser needs the real origin. Cross-origin auth for this (frontend on Vercel, backend on EC2) relies on the backend's `CORS_ORIGIN` allowlisting this app's origin and the `access_token` cookie being `sameSite: 'none'; secure` in production (see `auth.controller.ts` in the backend repo).
+- `NEXT_PUBLIC_BACKEND_URL` — exposed to the browser bundle, used by the realtime sockets (`src/lib/realtime/socket.ts` for chat, `src/lib/realtime/assistant-socket.ts` for the job-search assistant widget) to connect straight to the backend. Required everywhere (local and prod) — there's no edge proxy rewriting this to a relative path, so the browser needs the real origin. The sockets authenticate with the `access_token` cookie this app sets (login goes through the BFF server-side, so the backend's own Set-Cookie never reaches the browser). For the browser to send it to the backend's host, both hosts must share a parent domain (`app.example.com` + `api.example.com`) and `COOKIE_DOMAIN` must name it — see `src/lib/constants/auth.ts`. The backend's `CORS_ORIGIN` must also allowlist this app's origin.
+- `COOKIE_DOMAIN` — server-side, optional. The parent domain the auth cookies are scoped to in production (e.g. `example.com`). Unset, they stay host-only: fine locally (cookies ignore ports), but the sockets can't authenticate across hosts.
 
 ### Routing
 
@@ -55,4 +56,4 @@ Jest runs on Babel (`babel.jest.config.js`), **not** `next/jest`/SWC — the nat
 
 ## Deploy
 
-Deploys to Vercel (Node runtime — most routes are server-rendered, not static). Required Vercel env vars: `BACKEND_URL` and `NEXT_PUBLIC_BACKEND_URL`, both pointing at the backend's public HTTPS origin — the EC2 host's `API_DOMAIN`, served by nginx (see above, and `DEPLOY.md` in the backend repo). See [README.md](README.md) for the full deploy write-up.
+Deploys to AWS Amplify Hosting in SSR mode (most routes are server-rendered, not static), built by `amplify.yml`. Env vars, set in Amplify: `BACKEND_URL` and `NEXT_PUBLIC_BACKEND_URL`, both the backend's public HTTPS origin — the EC2 host's `API_DOMAIN`, served by nginx (see `DEPLOY.md` in the backend repo) — and `COOKIE_DOMAIN`. Amplify exposes env vars only at build time, so `amplify.yml` writes them into `.env.production` for the SSR server; a new server-side env var must be added to its `grep` too. See [README.md](README.md) for the full deploy write-up.

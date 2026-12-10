@@ -9,6 +9,7 @@ import {
   ACCESS_TOKEN_COOKIE_OPTIONS,
   REFRESH_TOKEN_COOKIE,
   REFRESH_TOKEN_COOKIE_OPTIONS,
+  authCookieDeletion,
 } from "@/lib/constants/auth";
 import { AUTH_ENDPOINT, FILE_ENDPOINT, USER_ENDPOINT } from "@/lib/constants/endpoint";
 import { PATH } from "@/lib/constants/path";
@@ -94,8 +95,8 @@ export async function logout(): Promise<void> {
     await api.post(AUTH_ENDPOINT.LOGOUT, { refreshToken }).catch(() => undefined);
   }
 
-  cookieStore.delete(ACCESS_TOKEN_COOKIE);
-  cookieStore.delete(REFRESH_TOKEN_COOKIE);
+  cookieStore.delete(authCookieDeletion(ACCESS_TOKEN_COOKIE));
+  cookieStore.delete(authCookieDeletion(REFRESH_TOKEN_COOKIE));
   revalidatePath("/", "layout");
   redirect(PATH.LOGIN);
 }
@@ -106,8 +107,8 @@ export async function logoutAll(): Promise<void> {
   await api.post(AUTH_ENDPOINT.LOGOUT_ALL).catch(() => undefined);
 
   const cookieStore = await getCookies();
-  cookieStore.delete(ACCESS_TOKEN_COOKIE);
-  cookieStore.delete(REFRESH_TOKEN_COOKIE);
+  cookieStore.delete(authCookieDeletion(ACCESS_TOKEN_COOKIE));
+  cookieStore.delete(authCookieDeletion(REFRESH_TOKEN_COOKIE));
   revalidatePath("/", "layout");
   redirect(PATH.LOGIN);
 }

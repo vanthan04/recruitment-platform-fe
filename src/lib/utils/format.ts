@@ -50,7 +50,7 @@ export function formatMessageTime(iso: string): string {
 }
 
 // Interview times are shown in Vietnam time explicitly: these pages render on
-// the server (Vercel runs in UTC), so relying on the runtime's own time zone
+// the server (Amplify runs in UTC), so relying on the runtime's own time zone
 // would shift every timestamp by 7 hours.
 const VN_TIME_ZONE = "Asia/Ho_Chi_Minh";
 
