@@ -113,3 +113,10 @@ export const CHAT_ENDPOINT = {
 export const JOB_RECOMMENDATION_ENDPOINT = {
   LIST: "/job-recommendations",
 } as const;
+
+export const ASSISTANT_ENDPOINT = {
+  STATUS: "/assistant/status",
+  CONVERSATIONS: "/assistant/conversations",
+  CONVERSATION_DETAIL: (id: string) => `/assistant/conversations/${id}`,
+  MESSAGES: (conversationId: string) => `/assistant/conversations/${conversationId}/messages`,
+} as const;
