@@ -11,7 +11,7 @@ let socket: Socket | null = null;
  * why auth works this way for a socket.
  *
  * Connects directly to the backend's own origin (PUBLIC_BACKEND_URL) —
- * frontend (Vercel) and backend (Railway) are different hosts, there's no
+ * frontend (Vercel) and backend (EC2) are different hosts, there's no
  * edge proxy rewriting this to a relative path. The backend's CORS_ORIGIN
  * and cookie `sameSite: 'none'` (see auth.controller.ts) are what make this
  * cross-origin connection work.

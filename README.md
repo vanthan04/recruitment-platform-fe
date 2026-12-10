@@ -21,7 +21,7 @@ thêm), mỗi lần push lên `main` sẽ tự deploy. Gần như mọi route �
 Vercel hỗ trợ sẵn điều này trên gói Hobby miễn phí.
 
 Set biến môi trường sau ở Vercel project (Project Settings →
-Environment Variables), trỏ vào origin public của backend trên Railway
+Environment Variables), trỏ vào origin HTTPS public của backend (EC2 sau nginx, domain `API_DOMAIN`)
 (xem `recruitment-platform-be/DEPLOY.md`):
 
 - `BACKEND_URL` — origin phía server dùng để gọi API. Không public tới
@@ -33,7 +33,7 @@ Environment Variables), trỏ vào origin public của backend trên Railway
   chỉ local) — thiếu nó chat sẽ fail vì client sẽ thử kết nối relative path
   ngay trên domain Vercel, nơi không có gì lắng nghe WebSocket đó.
 
-Backend (Railway) cũng cần set `CORS_ORIGIN` đúng bằng domain Vercel này —
+Backend (EC2) cũng cần set `CORS_ORIGIN` đúng bằng domain Vercel này —
 frontend và backend là hai origin khác nhau, cookie `access_token` dùng
 `sameSite: 'none'; secure` trong production để hoạt động cross-origin (xem
 `auth.controller.ts` bên backend).
